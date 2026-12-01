@@ -14,7 +14,7 @@ public class CarteTransport extends Carte{
     }
 
     @Override 
-    public void afficherInfo(){
+    public void afficherInfos(){
         System.out.println("Le type de transport de la carte est " + typeTransport + "\n Son ID : #" + getId());
     }
 }

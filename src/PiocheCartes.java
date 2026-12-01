@@ -7,9 +7,18 @@ public class PiocheCartes extends Pioche<CarteTransport> {
     private final DefausseCartes defausse;
     
     public PiocheCartes(DefausseCartes d){
+        super();
         defausse = d;
     }
 
+    public PiocheCartes(DefausseCartes d, ArrayList<CarteTransport> cartes){
+        super(cartes);
+        defausse = d;
+    }
+
+    public ArrayList<CarteTransport> getCartesVisibles(){
+        return cartesVisibles;
+    }
     public void recyclerDefausse(){
         listeCartes.addAll(defausse.viderDefausse());
         melanger();

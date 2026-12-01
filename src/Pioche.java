@@ -5,6 +5,20 @@ import java.util.Collections;
 public abstract class Pioche<T extends Carte> {
     protected final ArrayList<T> listeCartes = new ArrayList<>();
 
+    protected Pioche(){}
+
+    protected Pioche(ArrayList<T> liste){
+        listeCartes.addAll(liste);
+    }
+
+    protected void ajouterCarte(T carte){
+        listeCartes.add(carte);
+    }
+
+    protected void ajouterCartes(ArrayList<T> liste){
+        listeCartes.addAll(liste);
+    }
+    
     public void melanger(){
         Collections.shuffle(listeCartes);
     }

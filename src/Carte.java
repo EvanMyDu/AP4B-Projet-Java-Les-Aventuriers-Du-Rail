@@ -3,12 +3,12 @@ public abstract class Carte {
     private final int id;
 
     protected Carte(){
-        id = compteur++;
+        id = compteur++ + 1;
     }
 
     public int getId(){
         return id;
     }
     
-    public abstract void afficherInfo();
+    public abstract void afficherInfos();
 }
