@@ -1,14 +1,15 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class PiocheTickets extends Pioche<CarteTicket>{
     
 
     public PiocheTickets(){super();}
 
-    public PiocheTickets(ArrayList<CarteTicket> tickets){super(tickets);}
+    public PiocheTickets(List<CarteTicket> tickets){super(tickets);}
     
-    public ArrayList<CarteTicket> piocherTroisTickets(){
-        ArrayList<CarteTicket> listeTickets = new ArrayList<>();
+    public List<CarteTicket> piocherTroisTickets(){
+        List<CarteTicket> listeTickets = new ArrayList<>();
         int minimum = getNbCartesRestantes();
         for (int i = 0; i < Math.min(3, minimum); i++){
             listeTickets.add(piocher());
@@ -17,7 +18,7 @@ public class PiocheTickets extends Pioche<CarteTicket>{
     }
 
 
-    public void remettreSousLaPioche(ArrayList<CarteTicket> rejetes){
+    public void remettreSousLaPioche(List<CarteTicket> rejetes){
         listeCartes.addAll(rejetes);
     }
 

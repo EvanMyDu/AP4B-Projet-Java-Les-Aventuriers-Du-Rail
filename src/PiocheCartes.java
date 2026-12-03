@@ -1,9 +1,10 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class PiocheCartes extends Pioche<CarteTransport> {
     private final int NB_CARTES_VISIBLES = 5;
     private final int NB_CARTES_JOKER_VISIBLES = 3;
-    private final ArrayList<CarteTransport> cartesVisibles = new ArrayList<>();
+    private final List<CarteTransport> cartesVisibles = new ArrayList<>();
     private final DefausseCartes defausse;
     
     public PiocheCartes(DefausseCartes d){
@@ -11,12 +12,12 @@ public class PiocheCartes extends Pioche<CarteTransport> {
         defausse = d;
     }
 
-    public PiocheCartes(DefausseCartes d, ArrayList<CarteTransport> cartes){
+    public PiocheCartes(DefausseCartes d, List<CarteTransport> cartes){
         super(cartes);
         defausse = d;
     }
 
-    public ArrayList<CarteTransport> getCartesVisibles(){
+    public List<CarteTransport> getCartesVisibles(){
         return cartesVisibles;
     }
     public void recyclerDefausse(){

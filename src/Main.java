@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -62,7 +63,7 @@ public class Main {
         System.out.println("Défausse : " + defausse.getNbCartes());                               // 0
 
         // --- Tests PiocheTickets ---
-        ArrayList<CarteTicket> tirés = piocheTicket.piocherTroisTickets();
+        List<CarteTicket> tirés = piocheTicket.piocherTroisTickets();
         System.out.println("\nTickets piochés : " + tirés.size());                                 // 3
         System.out.println("Tickets restants : " + piocheTicket.getNbCartesRestantes());           // 0
 

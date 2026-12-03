@@ -17,4 +17,8 @@ public class CarteTransport extends Carte{
     public void afficherInfos(){
         System.out.println("Le type de transport de la carte est " + typeTransport + "\n Son ID : #" + getId());
     }
+
+    public TypeTransport getTypeTransport() {
+        return typeTransport;
+    }
 }

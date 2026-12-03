@@ -1,13 +1,14 @@
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Collections;
 
 //Début de la liste = haut de la pioche
 public abstract class Pioche<T extends Carte> {
-    protected final ArrayList<T> listeCartes = new ArrayList<>();
+    protected final List<T> listeCartes = new ArrayList<>();
 
     protected Pioche(){}
 
-    protected Pioche(ArrayList<T> liste){
+    protected Pioche(List<T> liste){
         listeCartes.addAll(liste);
     }
 
@@ -15,7 +16,7 @@ public abstract class Pioche<T extends Carte> {
         listeCartes.add(carte);
     }
 
-    protected void ajouterCartes(ArrayList<T> liste){
+    protected void ajouterCartes(List<T> liste){
         listeCartes.addAll(liste);
     }
     
