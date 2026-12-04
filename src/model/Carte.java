@@ -1,3 +1,4 @@
+package model;
 public abstract class Carte {
     private static int compteur = 0;
     private final int id;

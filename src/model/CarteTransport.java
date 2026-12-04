@@ -1,3 +1,4 @@
+package model;
 public class CarteTransport extends Carte{
     private final TypeTransport typeTransport;
 

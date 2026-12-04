@@ -1,3 +1,4 @@
+package model;
 public class Lieu {
     private final String nom;
     private final Campus campus;

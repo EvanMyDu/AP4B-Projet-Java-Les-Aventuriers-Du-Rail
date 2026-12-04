@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+package model;        
 /**
  * Représente un tronçon de voie ferrée / route reliant deux lieux du réseau UTBM.
  * Les voies doubles entre deux mêmes lieux sont modélisées par deux instances distinctes de Liaison.
