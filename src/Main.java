@@ -1,4 +1,6 @@
 import model.*;
+import view.*;
+import javax.swing.SwingUtilities;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -70,5 +72,7 @@ public class Main {
 
         piocheTicket.remettreSousLaPioche(tirés);
         System.out.println("Après remise : " + piocheTicket.getNbCartesRestantes());
+
+        SwingUtilities.invokeLater(() -> new FenetrePrincipale().setVisible(true));
     }
 }
