@@ -1,26 +1,40 @@
 package model;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class PiocheTickets extends Pioche<CarteTicket>{
-    
+/**
+ * Gère la pioche des cartes tickets d'objectif.
+ */
+public class PiocheTickets extends Pioche<CarteTicket> {
 
-    public PiocheTickets(){super();}
+    public PiocheTickets() {
+        super();
+    }
 
-    public PiocheTickets(List<CarteTicket> tickets){super(tickets);}
-    
-    public List<CarteTicket> piocherTroisTickets(){
-        List<CarteTicket> listeTickets = new ArrayList<>();
-        int minimum = getNbCartesRestantes();
-        for (int i = 0; i < Math.min(3, minimum); i++){
-            listeTickets.add(piocher());
+    public PiocheTickets(List<CarteTicket> tickets) {
+        super(tickets);
+    }
+
+    public List<CarteTicket> piocherTickets(int nbTickets) {
+        if (nbTickets < 0) {
+            throw new IllegalArgumentException("Le nombre de tickets à piocher doit être positif.");
         }
-        return listeTickets;
+        List<CarteTicket> ticketsPioches = new ArrayList<>();
+        int nbReel = Math.min(nbTickets, this.getNbCartesRestantes());
+        for (int i = 0; i < nbReel; i++) {
+            ticketsPioches.add(this.piocher());
+        }
+        return ticketsPioches;
     }
 
-
-    public void remettreSousLaPioche(List<CarteTicket> rejetes){
-        listeCartes.addAll(rejetes);
+    public List<CarteTicket> piocherTroisTickets() {
+        return piocherTickets(3);
     }
 
+    public void remettreSousLaPioche(List<CarteTicket> rejetes) {
+        if (rejetes != null && !rejetes.isEmpty()) {
+            listeCartes.addAll(rejetes);
+        }
+    }
 }

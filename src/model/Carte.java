@@ -1,15 +1,22 @@
 package model;
+
+/**
+ * Classe abstraite mère de toutes les cartes du jeu (Transport et Ticket).
+ * Chaque carte reçoit un identifiant unique à sa création.
+ */
 public abstract class Carte {
+
     private static int compteur = 0;
     private final int id;
 
-    protected Carte(){
-        id = compteur++ + 1;
+    protected Carte() {
+        this.id = ++compteur;
     }
 
-    public int getId(){
+    public int getId() {
         return id;
     }
-    
-    public abstract void afficherInfos();
+
+    @Override
+    public abstract String toString();
 }

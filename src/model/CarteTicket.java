@@ -1,51 +1,63 @@
 package model;
+
+import java.util.ArrayDeque;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Queue;
-import java.util.ArrayDeque;
 import java.util.Set;
-import java.util.HashSet;
 
+/**
+ * Représente un ticket d'objectif reliant deux lieux du réseau UTBM.
+ */
 public class CarteTicket extends Carte {
+
     private final int points;
     private boolean estComplete;
     private final Lieu lieuDepart;
     private final Lieu lieuArrivee;
 
-
-    public CarteTicket(int p, Lieu d, Lieu a){
-        if (d == a){
-            throw new IllegalArgumentException("Le lieu de départ ne peut pas être le même que le lieu d'arrivé");
+    public CarteTicket(int points, Lieu lieuDepart, Lieu lieuArrivee) {
+        super();
+        if (points <= 0) {
+            throw new IllegalArgumentException("La valeur en points d'un ticket doit être strictement positive.");
         }
-        points = p;
-        estComplete = false;
-        lieuArrivee = a;
-        lieuDepart = d;
+        if (lieuDepart == null || lieuArrivee == null) {
+            throw new IllegalArgumentException("Les lieux de départ et d'arrivée ne peuvent pas être nuls.");
+        }
+        if (lieuDepart.equals(lieuArrivee)) {
+            throw new IllegalArgumentException("Le lieu de départ ne peut pas être identique au lieu d'arrivée.");
+        }
+        this.points = points;
+        this.estComplete = false;
+        this.lieuDepart = lieuDepart;
+        this.lieuArrivee = lieuArrivee;
     }
 
-    public Lieu getLieuDepart(){
+    public Lieu getLieuDepart() {
         return lieuDepart;
     }
 
-    public Lieu getLieuArrivee(){
+    public Lieu getLieuArrivee() {
         return lieuArrivee;
     }
 
-    public int getPoints(){
+    public int getPoints() {
         return points;
     }
 
-    //public boolean verifierAccomplissement(ArrayList<Liaison>) Manque classe liaison
-    public boolean verifierAccomplissement(List<Liaison> liaisons){
-        if(liaisons == null || liaisons.isEmpty()) {
+    public boolean EstComplete() {
+        return estComplete;
+    }
+
+    /**
+     * Vérifie par parcours en largeur (BFS) si les liaisons possédées par un joueur
+     * relient lieuDepart et lieuArrivee.
+     */
+    public boolean verifierAccomplissement(List<Liaison> liaisons) {
+        if (liaisons == null || liaisons.isEmpty()) {
             this.estComplete = false;
-            return this.estComplete;
+            return false;
         }
-
-        if (this.lieuDepart.equals(this.lieuArrivee)) {
-            this.estComplete = true;
-            return this.estComplete;
-        }
-
 
         Queue<Lieu> fileAExplorer = new ArrayDeque<>();
         Set<Lieu> lieuxVisites = new HashSet<>();
@@ -53,23 +65,18 @@ public class CarteTicket extends Carte {
         fileAExplorer.add(this.lieuDepart);
         lieuxVisites.add(this.lieuDepart);
 
-        while(!fileAExplorer.isEmpty()) {
+        while (!fileAExplorer.isEmpty()) {
             Lieu lieuActuel = fileAExplorer.poll();
-
-            if (lieuActuel.equals(this.lieuArrivee)) {
-                this.estComplete = true;
-                return this.estComplete;
-            }
 
             for (Liaison liaison : liaisons) {
                 if (liaison.relie(lieuActuel)) {
                     Lieu voisin = liaison.getAutreExtremite(lieuActuel);
-                    
+
                     if (voisin.equals(this.lieuArrivee)) {
                         this.estComplete = true;
-                        return this.estComplete;
+                        return true;
                     }
-                    
+
                     if (!lieuxVisites.contains(voisin)) {
                         lieuxVisites.add(voisin);
                         fileAExplorer.add(voisin);
@@ -77,13 +84,14 @@ public class CarteTicket extends Carte {
                 }
             }
         }
-        return this.estComplete;
+
+        this.estComplete = false;
+        return false;
     }
 
-
-    @Override 
-    public void afficherInfos(){
-        System.out.println("Le ticket vaut " + points + " points\nLieu de départ : " + lieuDepart + "\nLieu d'arrivée : " + lieuArrivee);
+    @Override
+    public String toString() {
+        return "Ticket #" + getId() + " [" + lieuDepart.getNom() + " -> " + lieuArrivee.getNom()
+                + " | " + points + " pts | " + (estComplete ? "Accompli" : "En cours") + "]";
     }
-
 }
