@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+
 /**
  * Programme de validation console du cœur logique (Modèle) avant branchement MVC.
  */
@@ -19,6 +20,7 @@ public class MainV2 {
         testerDernierTourEtCheminLePlusLong();
 
         System.out.println("=== TOUS LES TESTS DU MODÈLE SONT PASSÉS AVEC SUCCÈS ===");
+
     }
 
     private static void verifier(boolean condition, String message) {
