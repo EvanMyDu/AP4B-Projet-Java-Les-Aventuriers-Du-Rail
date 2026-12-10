@@ -1,26 +1,42 @@
 package view;
 import javax.swing.*;
+
+import controller.ControllerPartie;
+import model.Partie;
+
 import java.awt.BorderLayout;
 
 
 public class FenetrePrincipale extends JFrame{
 
-    private final PanneauMain main = new PanneauMain();
-    private final PanneauPioches pioches = new PanneauPioches();
-    private final PanneauPlateau plateau = new PanneauPlateau();
-    private final PanneauScore score = new PanneauScore();
+
+    private final PanneauMain main;
+    private final PanneauPioches pioches;
+    private final PanneauPlateau plateau;
+    private final PanneauScore score;
     
-    public FenetrePrincipale(){
+    public FenetrePrincipale(Partie partie, ControllerPartie controleur){
         setTitle("Les Aventuriers de L'UTBM");
         setDefaultCloseOperation(EXIT_ON_CLOSE); 
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         setLocationRelativeTo(null);
         
+        main = new PanneauMain(partie);
+        pioches = new PanneauPioches(partie, controleur);
+        plateau = new PanneauPlateau();
+        score = new PanneauScore();
 
         add(main, BorderLayout.SOUTH);
         add(pioches, BorderLayout.EAST);
         add(score, BorderLayout.NORTH);
         add(plateau, BorderLayout.CENTER);
+
+        
+    }
+
+    public void rafraichir(){
+        main.rafraichir();
+        pioches.rafraichir();
     }
 
     
