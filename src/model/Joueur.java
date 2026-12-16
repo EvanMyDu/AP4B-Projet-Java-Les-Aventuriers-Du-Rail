@@ -60,7 +60,7 @@ public class Joueur {
     /**
      * Place des tickets en attente de validation (4 au départ avec min=2, ou jusqu'à 3 en cours de jeu avec min=1).
      */
-    void proposerTickets(List<CarteTicket> proposes, int minAConserver) {
+    public void proposerTickets(List<CarteTicket> proposes, int minAConserver) {
         if (proposes == null) {
             throw new IllegalArgumentException("La liste des tickets proposés ne peut pas être nulle.");
         }
@@ -74,7 +74,7 @@ public class Joueur {
     /**
      * Valide les tickets conservés par le joueur et renvoie les tickets rejetés.
      */
-    List<CarteTicket> validerChoixTickets(List<CarteTicket> choisis) {
+    public List<CarteTicket> validerChoixTickets(List<CarteTicket> choisis) {
         if (this.ticketsEnAttente.isEmpty()) {
             throw new IllegalStateException("Aucun ticket en attente pour ce joueur.");
         }

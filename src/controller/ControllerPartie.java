@@ -1,6 +1,7 @@
 package controller;
 
 import model.CarteTicket;
+import model.Joueur;
 import model.Partie;
 import view.FenetrePrincipale;
 
@@ -36,11 +37,15 @@ public class ControllerPartie {
     }
 
     public List<CarteTicket> piocherTicket(){
+        Joueur joueur = partie.getJoueurActuel();
         List<CarteTicket> tickets = new ArrayList<>(partie.piocherTickets());
+
+        vue.getPanneauPioches().afficherChoixTicket(joueur.getTicketsEnAttente(), 1);
         return tickets;
     }
 
     public void validerTicketsEnCours(List<CarteTicket> choisis){
         partie.validerTicketsEnCours(choisis);
+        vue.rafraichir();
     }
 }

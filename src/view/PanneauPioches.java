@@ -16,6 +16,8 @@ public class PanneauPioches extends JPanel{
     private final Partie partie;
     private final JPanel panneauVisibles = new JPanel(new GridLayout(0,1,5,5));
     private final JPanel panneauTickets = new JPanel(new GridLayout(0,1,1,1));
+    private final JButton piocheTicket = new JButton("Pioche Ticket");
+    private final JButton piocheAveugle = new JButton("Pioche");
     private final ControllerPartie controleur;
 
     public PanneauPioches(Partie partie, ControllerPartie controleur){
@@ -30,14 +32,12 @@ public class PanneauPioches extends JPanel{
         panneauHaut.setOpaque(false);
         panneauHaut.add(new JLabel("Pioches et cartes visibles"), SwingConstants.CENTER);
 
-        JButton pioche = new JButton("Pioche");
-        pioche.addActionListener((e) -> {controleur.piocherCarteAveugle();});
-        panneauHaut.add(pioche);
+ 
+        piocheAveugle.addActionListener((e) -> {controleur.piocherCarteAveugle();});
+        panneauHaut.add(piocheAveugle);
 
-        JButton piocheTicket = new JButton("Pioche Ticket");
         piocheTicket.addActionListener(e -> {
-            ArrayList<CarteTicket> ticket = new ArrayList<>(controleur.piocherTicket());
-            afficherChoixTicket(ticket, 1);
+            controleur.piocherTicket();
             ;});
         panneauTickets.add(new JLabel("Pioche Tickets"), SwingConstants.CENTER);
         panneauTickets.add(piocheTicket, BorderLayout.CENTER);
@@ -54,44 +54,57 @@ public class PanneauPioches extends JPanel{
 
     }
 
-    public void afficherChoixTicket(ArrayList<CarteTicket> tickets, int minAConserver){
+    public void afficherChoixTicket(List<CarteTicket> tickets, int minAConserver){
+        while(true){
         JCheckBox[] cases = new JCheckBox[tickets.size()];
         for (int i = 0; i < tickets.size(); i++){
             cases[i] = new JCheckBox(tickets.get(i).toString());
         }
-        int choix = JOptionPane.showConfirmDialog(this, cases, "Choissisez au moins " + minAConserver + " ticket(s)", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        JOptionPane.showConfirmDialog(this, cases, "Choissisez au moins " + minAConserver + " ticket(s)", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE);
 
-        if (choix != JOptionPane.OK_OPTION){
-            return;
-        }
+        
 
         List<CarteTicket> selected = new ArrayList<>();
         for (int i = 0; i < cases.length; i++){
             if (cases[i].isSelected()){
             selected.add(tickets.get(i));}
         }
-
-        if (selected.size() >= minAConserver){
+        
+            if (selected.size() >= minAConserver){
             controleur.validerTicketsEnCours(selected);
             return;
-        }
+            }
+    
         JOptionPane.showMessageDialog(this, "Il faut garder au moins " + minAConserver + " ticket(s)");
-        
+    }
+}
 
+    
+
+    public void rafraichir() {
+    panneauVisibles.removeAll();
+    
+
+    List<CarteTransport> visibles = partie.getPiocheCartes().getCartesVisibles();
+    for (int i = 0; i < visibles.size(); i++) {
+        CarteTransport carte = visibles.get(i);
+        JButton carteVisibleButton = new JButton(carte.getTypeTransport().toString());
+        carteVisibleButton.setEnabled(partie.peutPiocherCarteVisible(i));
+        final int index = i;
+        carteVisibleButton.addActionListener(e -> controleur.piocherCarteVisible(index));
+        panneauVisibles.add(carteVisibleButton);
     }
 
-    public void rafraichir(){
-        panneauVisibles.removeAll();
-        
-        for (CarteTransport carte : partie.getPiocheCartes().getCartesVisibles()){
-            JButton carteVisibleButton = new JButton(carte.getTypeTransport().toString());
-            carteVisibleButton.addActionListener(e -> {controleur.piocherCarteVisible(partie.getPiocheCartes().getCartesVisibles().indexOf(carte));});
-            panneauVisibles.add(carteVisibleButton);
-        }
-        panneauVisibles.revalidate();
-        panneauVisibles.repaint();
-    }
+    piocheAveugle.setEnabled(partie.peutPiocherAveugle());
+    piocheTicket.setEnabled(partie.peutPiocherTickets());
 
+    panneauVisibles.revalidate();
+    panneauVisibles.repaint();
+    panneauTickets.revalidate();
+    panneauTickets.repaint();
+}
+
+     
     
 }
 

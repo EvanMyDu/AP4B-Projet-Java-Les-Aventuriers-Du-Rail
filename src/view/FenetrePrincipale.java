@@ -34,6 +34,10 @@ public class FenetrePrincipale extends JFrame{
         
     }
 
+    public PanneauPioches getPanneauPioches(){
+        return pioches;
+    }
+
     public void rafraichir(){
         main.rafraichir();
         pioches.rafraichir();
