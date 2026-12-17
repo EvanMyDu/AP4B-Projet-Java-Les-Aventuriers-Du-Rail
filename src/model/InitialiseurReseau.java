@@ -48,10 +48,10 @@ public final class InitialiseurReseau {
         plateau.ajouterLiaison(new Liaison(batimentA, ruBelfort, 2, TypeTransport.MARCHE));
         plateau.ajouterLiaison(new Liaison(batimentA, foyerBelfort, 1, TypeTransport.NEUTRE));
         plateau.ajouterLiaison(new Liaison(ruBelfort, bibliotheque, 3, TypeTransport.VELO));
-        plateau.ajouterLiaison(new Liaison(ruBelfort, amphis, 3, TypeTransport.TRAM));
+        plateau.ajouterLiaison(new Liaison(ruBelfort, amphis, 3, TypeTransport.TRAIN));
 
         // Voies doubles Belfort <-> Sevenans
-        plateau.ajouterLiaison(new Liaison(foyerBelfort, titan, 3, TypeTransport.NAVETTE));
+        plateau.ajouterLiaison(new Liaison(foyerBelfort, titan, 3, TypeTransport.VOITURE));
         plateau.ajouterLiaison(new Liaison(foyerBelfort, titan, 3, TypeTransport.BUS));
         plateau.ajouterLiaison(new Liaison(foyerBelfort, crousSevenans, 3, TypeTransport.VELO));
 
@@ -59,15 +59,15 @@ public final class InitialiseurReseau {
         plateau.ajouterLiaison(new Liaison(crousSevenans, titan, 2, TypeTransport.MARCHE));
         plateau.ajouterLiaison(new Liaison(titan, amphis, 2, TypeTransport.NEUTRE));
         plateau.ajouterLiaison(new Liaison(amphis, halleSports, 2, TypeTransport.VELO));
-        plateau.ajouterLiaison(new Liaison(bibliotheque, halleSports, 4, TypeTransport.TRAM));
-        plateau.ajouterLiaison(new Liaison(titan, gareTGV, 2, TypeTransport.NAVETTE));
+        plateau.ajouterLiaison(new Liaison(bibliotheque, halleSports, 4, TypeTransport.TRAIN));
+        plateau.ajouterLiaison(new Liaison(titan, gareTGV, 2, TypeTransport.VOITURE));
         plateau.ajouterLiaison(new Liaison(amphis, gareTGV, 2, TypeTransport.BUS));
         plateau.ajouterLiaison(new Liaison(halleSports, gareTGV, 3, TypeTransport.NEUTRE));
 
         // Voies doubles et simples Sevenans <-> Montbéliard
         plateau.ajouterLiaison(new Liaison(crousSevenans, chateauMontbe, 4, TypeTransport.BUS));
-        plateau.ajouterLiaison(new Liaison(gareTGV, numerica, 3, TypeTransport.NAVETTE));
-        plateau.ajouterLiaison(new Liaison(gareTGV, numerica, 3, TypeTransport.TRAM));
+        plateau.ajouterLiaison(new Liaison(gareTGV, numerica, 3, TypeTransport.VOITURE));
+        plateau.ajouterLiaison(new Liaison(gareTGV, numerica, 3, TypeTransport.TRAIN));
         plateau.ajouterLiaison(new Liaison(gareTGV, batimentP, 4, TypeTransport.VELO));
         plateau.ajouterLiaison(new Liaison(halleSports, ruMontbe, 3, TypeTransport.BUS));
 
@@ -75,7 +75,7 @@ public final class InitialiseurReseau {
         plateau.ajouterLiaison(new Liaison(chateauMontbe, numerica, 3, TypeTransport.MARCHE));
         plateau.ajouterLiaison(new Liaison(numerica, batimentP, 2, TypeTransport.NEUTRE));
         plateau.ajouterLiaison(new Liaison(batimentP, ruMontbe, 2, TypeTransport.VELO));
-        plateau.ajouterLiaison(new Liaison(chateauMontbe, batimentP, 5, TypeTransport.TRAM));
+        plateau.ajouterLiaison(new Liaison(chateauMontbe, batimentP, 5, TypeTransport.TRAIN));
 
         return plateau;
     }
@@ -88,8 +88,8 @@ public final class InitialiseurReseau {
         TypeTransport[] typesStandards = {
                 TypeTransport.BUS,
                 TypeTransport.VELO,
-                TypeTransport.TRAM,
-                TypeTransport.NAVETTE,
+                TypeTransport.TRAIN,
+                TypeTransport.VOITURE,
                 TypeTransport.MARCHE
         };
 

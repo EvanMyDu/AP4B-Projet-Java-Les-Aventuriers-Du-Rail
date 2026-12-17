@@ -2,8 +2,7 @@ package controller;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.CarteTicket;
-import model.Joueur;
+
 import model.Partie;
 import view.FenetrePrincipale;
 import view.MenuPrincipal;
@@ -28,18 +27,15 @@ public class ControllerMenu {
         List<String> couleur =  new ArrayList<String>(List.of("#AB331D", "#4FAB1D", "#1D96AB", "#791DAB"));
         List<String> sublistCouleur = (menu.getPseudos().size() == 4) ? couleur : new ArrayList<>(couleur.subList(0, menu.getPseudos().size()));
         Partie partie = new Partie(menu.getPseudos(), sublistCouleur);
+        ControllerPartie controleur = new ControllerPartie(partie);
         partie.demarrerPartie();
 
-        for (Joueur j : partie.getJoueurs()) {
-        List<CarteTicket> propose = j.getTicketsEnAttente();
-        partie.validerTicketsInitiaux(j, new ArrayList<>(propose.subList(0, 2)));
-  
-          }
 
-        ControllerPartie controleur = new ControllerPartie(partie);
         FenetrePrincipale fenetreJeu = new FenetrePrincipale(partie, controleur);
         controleur.setVue(fenetreJeu);
         fenetreJeu.setVisible(true);
+
+        controleur.piocherTicketInitial();
     }
 
     public void quitterApplication(){

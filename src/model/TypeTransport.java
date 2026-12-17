@@ -8,8 +8,8 @@ package model;
 public enum TypeTransport {
     BUS,
     VELO,
-    TRAM,
-    NAVETTE,
+    TRAIN,
+    VOITURE,
     MARCHE,
     NEUTRE,
     JOKER

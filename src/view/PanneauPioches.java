@@ -1,5 +1,6 @@
 package view;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.util.ArrayList;
@@ -25,12 +26,14 @@ public class PanneauPioches extends JPanel{
         this.controleur = controleur;
 
         setLayout(new BorderLayout());
-        
+        setBackground(Color.decode("#0F0E0E"));
         setPreferredSize(new Dimension(250, 0));
 
         JPanel panneauHaut = new JPanel(new GridLayout(2, 1, 5, 5));
         panneauHaut.setOpaque(false);
-        panneauHaut.add(new JLabel("Pioches et cartes visibles"), SwingConstants.CENTER);
+        JLabel piocheLabel = new JLabel("Pioches et cartes visibles");
+        piocheLabel.setForeground(Color.WHITE);
+        panneauHaut.add(piocheLabel, SwingConstants.CENTER);
 
  
         piocheAveugle.addActionListener((e) -> {controleur.piocherCarteAveugle();});
@@ -54,11 +57,11 @@ public class PanneauPioches extends JPanel{
 
     }
 
-    public void afficherChoixTicket(List<CarteTicket> tickets, int minAConserver){
+    public List<CarteTicket> afficherChoixTicket(List<CarteTicket> tickets, int minAConserver){
         while(true){
         JCheckBox[] cases = new JCheckBox[tickets.size()];
         for (int i = 0; i < tickets.size(); i++){
-            cases[i] = new JCheckBox(tickets.get(i).toString());
+            cases[i] = new JCheckBox("Ticket : " + tickets.get(i).getLieuDepart() + " -> " + tickets.get(i).getLieuArrivee() + " | " + tickets.get(i).getPoints() + " pts");
         }
         JOptionPane.showConfirmDialog(this, cases, "Choissisez au moins " + minAConserver + " ticket(s)", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE);
 
@@ -71,8 +74,8 @@ public class PanneauPioches extends JPanel{
         }
         
             if (selected.size() >= minAConserver){
-            controleur.validerTicketsEnCours(selected);
-            return;
+            
+            return selected;
             }
     
         JOptionPane.showMessageDialog(this, "Il faut garder au moins " + minAConserver + " ticket(s)");
@@ -82,27 +85,25 @@ public class PanneauPioches extends JPanel{
     
 
     public void rafraichir() {
-    panneauVisibles.removeAll();
-    
+        panneauVisibles.removeAll();
+        List<CarteTransport> visibles = partie.getPiocheCartes().getCartesVisibles();
+        for (int i = 0; i < visibles.size(); i++) {
+            CarteTransport carte = visibles.get(i);
+            JButton carteVisibleButton = new JButton(carte.getTypeTransport().toString());
+            carteVisibleButton.setEnabled(partie.peutPiocherCarteVisible(i));
+            final int index = i;
+            carteVisibleButton.addActionListener(e -> controleur.piocherCarteVisible(index));
+            panneauVisibles.add(carteVisibleButton);
+        }
 
-    List<CarteTransport> visibles = partie.getPiocheCartes().getCartesVisibles();
-    for (int i = 0; i < visibles.size(); i++) {
-        CarteTransport carte = visibles.get(i);
-        JButton carteVisibleButton = new JButton(carte.getTypeTransport().toString());
-        carteVisibleButton.setEnabled(partie.peutPiocherCarteVisible(i));
-        final int index = i;
-        carteVisibleButton.addActionListener(e -> controleur.piocherCarteVisible(index));
-        panneauVisibles.add(carteVisibleButton);
+        piocheAveugle.setEnabled(partie.peutPiocherAveugle());
+        piocheTicket.setEnabled(partie.peutPiocherTickets());
+
+        panneauVisibles.revalidate();
+        panneauVisibles.repaint();
+        panneauTickets.revalidate();
+        panneauTickets.repaint();
     }
-
-    piocheAveugle.setEnabled(partie.peutPiocherAveugle());
-    piocheTicket.setEnabled(partie.peutPiocherTickets());
-
-    panneauVisibles.revalidate();
-    panneauVisibles.repaint();
-    panneauTickets.revalidate();
-    panneauTickets.repaint();
-}
 
      
     

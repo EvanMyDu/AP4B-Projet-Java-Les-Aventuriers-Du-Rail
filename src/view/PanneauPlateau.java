@@ -8,7 +8,7 @@ import javax.swing.JPanel;
 public class PanneauPlateau extends JPanel{
     
     public PanneauPlateau(){
-        setBackground(Color.LIGHT_GRAY);
+        setBackground(Color.DARK_GRAY);
         add(new JLabel("Plateau de Jeu"));
     }
 }

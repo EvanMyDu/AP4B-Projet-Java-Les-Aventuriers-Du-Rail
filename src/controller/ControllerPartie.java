@@ -36,16 +36,32 @@ public class ControllerPartie {
         vue.rafraichir();
     }
 
-    public List<CarteTicket> piocherTicket(){
-        Joueur joueur = partie.getJoueurActuel();
-        List<CarteTicket> tickets = new ArrayList<>(partie.piocherTickets());
+    public void piocherTicketInitial(){
+        for ( Joueur j : partie.getJoueurs()){
+            vue.getPanneauMain().afficherJoueur(j);
+            List<CarteTicket> tickets = new ArrayList<>(j.getTicketsEnAttente());
 
-        vue.getPanneauPioches().afficherChoixTicket(joueur.getTicketsEnAttente(), 1);
+            List<CarteTicket> choisis = vue.getPanneauPioches().afficherChoixTicket(tickets, Partie.MIN_TICKETS_INITIAUX);
+            validerTicketsInitiaux(j, choisis);
+
+        }
+        
+    }
+
+    public List<CarteTicket> piocherTicket(){
+        List<CarteTicket> tickets = new ArrayList<>(partie.piocherTickets());
+        List<CarteTicket> choisis = vue.getPanneauPioches().afficherChoixTicket(tickets, Partie.MIN_TICKETS_EN_COURS);
+        validerTicketsEnCours(choisis);
         return tickets;
     }
 
     public void validerTicketsEnCours(List<CarteTicket> choisis){
         partie.validerTicketsEnCours(choisis);
+        vue.rafraichir();
+    }
+
+    public void validerTicketsInitiaux(Joueur j, List<CarteTicket> choisis){
+        partie.validerTicketsInitiaux(j, choisis);
         vue.rafraichir();
     }
 }
